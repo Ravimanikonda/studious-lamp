@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just One Question ❤️</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#ff6a88,#ff99ac);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:360px;
+    padding:25px;
+    border-radius:22px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+h1{
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+p{
+    font-size:15px;
+    color:#444;
+    min-height:40px;
+}
+
+.buttons{
+    margin-top:20px;
+}
+
+button{
+    padding:12px 22px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yes{
+    background:#ff3b6f;
+    color:white;
+}
+
+#no{
+    background:#eee;
+    position:absolute;
+}
+
+.footer{
+    margin-top:15px;
+    font-size:12px;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Hey You ❤️</h1>
+    <p id="text">Oka chinna question…</p>
+
+    <div class="buttons">
+        <button id="yes">Yes 😍</button>
+        <button id="no">No 🙄</button>
+    </div>
+
+    <div class="footer">Think carefully 😌</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const text = document.getElementById("text");
+
+let noMessages = [
+    "Ayyo… tappu answer 🥲",
+    "Inka alochinchu 😏",
+    "Heart break chestunnava 💔",
+    "Okasari Yes nokku 😤",
+    "Last warning ra 😌"
+];
+
+let index = 0;
+let yesScale = 1;
+
+function moveNo(){
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    if(index < noMessages.length){
+        text.innerText = noMessages[index];
+        index++;
+    }
+
+    yesScale += 0.1;
+    yesBtn.style.transform = `scale(${yesScale})`;
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+    <div style="
+        height:100vh;
+        background:linear-gradient(135deg,#ff758c,#ff7eb3);
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        color:white;
+        padding:20px;
+    ">
+        <h1>YAYYY 😍💖</h1>
+        <p style="font-size:18px;">I knew it 😌</p>
+        <p>You’re officially my Valentine ❤️</p>
+        <p style="font-size:14px;opacity:0.9;">Now go tell me 😏</p>
+    </div>
+    `;
+
+    setTimeout(()=>{
+        window.location.href =
+        "https://wa.me/?text=I%20said%20YES%20❤️%20You%E2%80%99re%20my%20Valentine%20🥰";
+    },2000);
+});
+</script>
+
+</body>
+</html>
